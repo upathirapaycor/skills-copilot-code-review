@@ -671,4 +671,6 @@ footer {
   text-align: center;
   padding: 15px;
   font-weight: bold;
+  border-radius: 5px;
+  margin-bottom: 15px;
 }
