@@ -12,15 +12,27 @@
     />
   </head>
   <body>
-    <div class="announcement-banner" role="status" aria-live="polite">
-      <span aria-hidden="true">📢</span>
-      <span>Activity registration is open until the end of the month. Don't lose your spot!</span>
+    <div class="announcement-banner" id="announcement-banner" role="status" aria-live="polite">
+      <div class="announcement-banner-title">
+        <span aria-hidden="true">📢</span>
+        <strong>School Announcements</strong>
+      </div>
+      <div id="announcement-items" class="announcement-items"></div>
     </div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
         <div id="user-status">
+          <button
+            id="manage-announcements-button"
+            class="icon-button hidden"
+            type="button"
+            aria-label="Manage announcements"
+          >
+            <span aria-hidden="true">🗂️</span>
+            <span>Manage Announcements</span>
+          </button>
           <button id="login-button" class="icon-button">
             <span class="user-icon">👤</span>
             <span>Login</span>
@@ -135,6 +147,37 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Announcement Management Modal -->
+    <div id="announcement-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content announcement-modal-content" role="dialog" aria-modal="true" aria-labelledby="announcement-modal-title">
+        <span class="close-announcement-modal" aria-label="Close announcement manager">&times;</span>
+        <h3 id="announcement-modal-title">Manage Announcements</h3>
+
+        <form id="announcement-form" class="announcement-form">
+          <h4>Add New Announcement</h4>
+          <div class="form-group">
+            <label for="announcement-message">Message:</label>
+            <textarea id="announcement-message" required maxlength="400" placeholder="Write a clear announcement for students and parents."></textarea>
+          </div>
+          <div class="announcement-date-grid">
+            <div class="form-group">
+              <label for="announcement-start-date">Start Date (optional):</label>
+              <input type="datetime-local" id="announcement-start-date" />
+            </div>
+            <div class="form-group">
+              <label for="announcement-expiration-date">Expiration Date:</label>
+              <input type="datetime-local" id="announcement-expiration-date" required />
+            </div>
+          </div>
+          <button type="submit">Add Announcement</button>
+        </form>
+
+        <div class="announcement-divider"></div>
+        <h4>Existing Announcements</h4>
+        <div id="announcement-list" class="announcement-list"></div>
       </div>
     </div>
 
